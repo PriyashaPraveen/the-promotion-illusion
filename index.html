@@ -4,148 +4,556 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Promotion Illusion</title>
+    <meta name="theme-color" content="#ffffff">
+    <title>The Promotion Illusion | Campaign Workspace</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <header class="navbar">
-    <div class="brand">THE PROMOTION ILLUSION<span>.</span></div>
-    <div class="nav-label">Retail Strategy Lab</div>
+    <div class="brand-group">
+        <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 3h8l10 10-8 8L3 11V3z"/>
+                <circle cx="7.5" cy="7.5" r="1.5"/>
+            </svg>
+        </div>
+        <div>
+            <div class="brand">The Promotion Illusion</div>
+            <div class="brand-subtitle">Campaign planning workspace</div>
+        </div>
+    </div>
+    <span class="nav-label">Product case study</span>
 </header>
+
+<nav class="tabs" aria-label="Workspace navigation">
+    <button class="tab active" data-tab="builder">
+        Campaign builder
+    </button>
+    <button class="tab" data-tab="compare">
+        Compare strategies <span id="savedCount">0</span>
+    </button>
+    <button class="tab" data-tab="experiment">
+        Experiment planner
+    </button>
+    <button class="tab" data-tab="about">
+        About the product
+    </button>
+</nav>
 
 <main class="container">
 
-    <section class="hero">
-        <span class="eyebrow">INTERACTIVE STRATEGY SIMULATOR</span>
-        <h1>More sales.<br>But more value?</h1>
-        <p>Explore whether your next promotion creates genuine
-        incremental growth or simply sacrifices profitability.</p>
+    <!-- CAMPAIGN BUILDER -->
+
+    <section id="builder" class="tab-content">
+
+        <div class="hero">
+            <h1>Plan your next promotion</h1>
+            <p>Make better campaign decisions before committing
+                your budget. Explore incremental growth,
+                profitability and launch readiness.</p>
+        </div>
+
+        <section class="template-section">
+            <h2>Choose a campaign objective</h2>
+            <p class="muted">
+                Start with a template or customize your own strategy.
+                All assumptions are editable.
+            </p>
+
+            <div class="template-grid">
+
+                <button class="template active" data-template="seasonal">
+                    <span class="template-icon">01</span>
+                    <strong>Seasonal sale</strong>
+                    <small>Drive demand during peak periods</small>
+                </button>
+
+                <button class="template" data-template="clearance">
+                    <span class="template-icon">02</span>
+                    <strong>Inventory clearance</strong>
+                    <small>Reduce excess inventory</small>
+                </button>
+
+                <button class="template" data-template="acquisition">
+                    <span class="template-icon">03</span>
+                    <strong>Customer acquisition</strong>
+                    <small>Encourage first-time purchases</small>
+                </button>
+
+                <button class="template" data-template="loyalty">
+                    <span class="template-icon">04</span>
+                    <strong>Customer loyalty</strong>
+                    <small>Encourage repeat purchases</small>
+                </button>
+
+            </div>
+        </section>
+
+        <div class="workspace">
+
+            <section class="panel">
+
+                <h2>Campaign configuration</h2>
+                <p>Define the economics and customer assumptions.</p>
+
+                <div class="field">
+                    <label for="campaignName">Campaign name</label>
+                    <input type="text" id="campaignName"
+                           value="Seasonal sale" maxlength="60">
+                </div>
+
+                <div class="field">
+                    <label for="audience">Target audience</label>
+                    <select id="audience">
+                        <option value="all">All customers</option>
+                        <option value="new">New customers</option>
+                        <option value="existing">Existing customers</option>
+                        <option value="sensitive">Price-sensitive customers</option>
+                        <option value="inactive">Inactive customers</option>
+                    </select>
+                </div>
+
+                <div class="section-heading">Product economics</div>
+
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="price">Selling price ($)</label>
+                        <input type="number" id="price"
+                               value="50" min="0.01" step="0.01">
+                    </div>
+
+                    <div class="field">
+                        <label for="cost">Unit cost ($)</label>
+                        <input type="number" id="cost"
+                               value="25" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="volume">Baseline sales (units)</label>
+                    <input type="number" id="volume"
+                           value="1000" min="1" step="1">
+                    <small>Expected sales without the promotion.</small>
+                </div>
+
+                <div class="field">
+                    <label for="campaignCost">Campaign cost ($)</label>
+                    <input type="number" id="campaignCost"
+                           value="0" min="0" step="0.01">
+                    <small>Advertising, creative and execution costs.</small>
+                </div>
+
+                <div class="section-heading">Promotion assumptions</div>
+
+                <div class="field">
+                    <label for="discount">
+                        Promotional discount
+                        <span id="discountValue">20%</span>
+                    </label>
+                    <input type="range" id="discount"
+                           min="0" max="60" value="20">
+                </div>
+
+                <div class="field">
+                    <label for="uplift">
+                        Expected sales uplift
+                        <span id="upliftValue">40%</span>
+                    </label>
+                    <input type="range" id="uplift"
+                           min="0" max="200" value="40">
+                </div>
+
+                <div class="field">
+                    <label for="pullForward">
+                        Purchases borrowed from the future
+                        <span id="pullForwardValue">30%</span>
+                    </label>
+                    <input type="range" id="pullForward"
+                           min="0" max="100" value="30">
+                    <small>Share of additional sales that would
+                        otherwise occur later.</small>
+                </div>
+
+                <div class="field">
+                    <label for="uncertainty">
+                        Demand uncertainty
+                        <span id="uncertaintyValue">20%</span>
+                    </label>
+                    <input type="range" id="uncertainty"
+                           min="0" max="50" value="20">
+                    <small>Tests lower and higher demand outcomes
+                        around your expected uplift.</small>
+                </div>
+
+                <button id="simulate">Evaluate campaign</button>
+
+                <button id="reset" class="secondary">
+                    Reset assumptions
+                </button>
+
+                <p id="errorMessage" role="alert"></p>
+
+            </section>
+
+            <!-- CAMPAIGN RESULTS -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Campaign assessment</h2>
+                        <p class="muted">Understand the real impact.</p>
+                    </div>
+                    <span id="readinessBadge" class="status-badge">
+                        Not evaluated
+                    </span>
+                </div>
+
+                <div class="primary-result">
+                    <span>Adjusted contribution impact</span>
+                    <h3 id="adjustedProfit">—</h3>
+                    <small>After displaced future sales and campaign costs</small>
+                </div>
+
+                <div class="metrics">
+
+                    <div class="metric">
+                        <span>Revenue change</span>
+                        <h3 id="revenueChange">—</h3>
+                    </div>
+
+                    <div class="metric">
+                        <span>Contribution change</span>
+                        <h3 id="profitChange">—</h3>
+                    </div>
+
+                    <div class="metric">
+                        <span>Incremental units</span>
+                        <h3 id="incrementalUnits">—</h3>
+                    </div>
+
+                    <div class="metric">
+                        <span>Break-even uplift</span>
+                        <h3 id="breakEven">—</h3>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">Demand sensitivity</div>
+
+                <p class="muted">
+                    What happens if demand is lower or higher
+                    than expected?
+                </p>
+
+                <div class="sensitivity-grid">
+                    <div class="scenario">
+                        <small>Conservative</small>
+                        <strong id="lowScenario">—</strong>
+                        <span id="lowUplift"></span>
+                    </div>
+
+                    <div class="scenario">
+                        <small>Expected</small>
+                        <strong id="baseScenario">—</strong>
+                        <span id="baseUplift"></span>
+                    </div>
+
+                    <div class="scenario">
+                        <small>Optimistic</small>
+                        <strong id="highScenario">—</strong>
+                        <span id="highUplift"></span>
+                    </div>
+                </div>
+
+                <div class="section-heading">Launch readiness</div>
+
+                <div id="readinessChecks" class="readiness-list">
+                    Evaluate a campaign to review its risks.
+                </div>
+
+                <details class="comparison-details">
+                    <summary>View detailed scenario economics</summary>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Baseline</th>
+                                    <th>Promotion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTable"></tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <div class="insight" aria-live="polite">
+                    <span class="eyebrow">STRATEGIC RECOMMENDATION</span>
+                    <h3 id="verdict">Ready to evaluate?</h3>
+                    <p id="recommendation">
+                        Configure your campaign to receive
+                        a strategic assessment.
+                    </p>
+                </div>
+
+                <div class="action-grid">
+                    <button id="saveStrategy" class="secondary" disabled>
+                        Save strategy
+                    </button>
+                    <button id="createExperiment" disabled>
+                        Plan experiment
+                    </button>
+                </div>
+
+                <p id="saveMessage" class="muted" role="status"></p>
+
+            </section>
+        </div>
     </section>
 
-    <div class="workspace">
+    <!-- STRATEGY COMPARISON -->
+
+    <section id="compare" class="tab-content" hidden>
+
+        <div class="hero">
+            <h1>Compare strategies</h1>
+            <p>Evaluate alternative campaigns before choosing
+                which one to test.</p>
+        </div>
 
         <section class="panel">
-            <span class="eyebrow">01 / CONFIGURE</span>
-            <h2>Design your promotion</h2>
-            <p>Adjust your assumptions to simulate a retail promotion.</p>
 
-            <div class="field">
-                <label for="price">Original selling price ($)</label>
-                <input type="number" id="price" value="50" min="0.01" step="0.01">
+            <div class="panel-header">
+                <h2>Saved campaigns</h2>
+                <button id="clearStrategies" class="text-button">
+                    Clear all
+                </button>
             </div>
 
-            <div class="field">
-                <label for="cost">Unit cost ($)</label>
-                <input type="number" id="cost" value="25" min="0" step="0.01">
+            <div id="emptyComparison" class="empty-state">
+                <h3>No saved strategies yet</h3>
+                <p>Evaluate and save campaigns from the builder
+                    to compare them here.</p>
+                <button class="secondary" data-go="builder">
+                    Create a campaign
+                </button>
             </div>
 
-            <div class="field">
-                <label for="volume">Baseline sales (units)</label>
-                <input type="number" id="volume" value="1000" min="1" step="1">
-            </div>
+            <div id="comparisonContent" hidden>
 
-            <div class="field">
-                <label for="discount">
-                    Promotional discount
-                    <span id="discountValue">20%</span>
-                </label>
-                <input type="range" id="discount" min="0" max="60" value="20">
-            </div>
-
-            <div class="field">
-                <label for="uplift">
-                    Expected sales uplift
-                    <span id="upliftValue">40%</span>
-                </label>
-                <input type="range" id="uplift" min="0" max="200" value="40">
-            </div>
-
-            <div class="field">
-                <label for="pullForward">
-                    Share of uplift borrowed from future sales
-                    <span id="pullForwardValue">30%</span>
-                </label>
-                <input type="range" id="pullForward" min="0" max="100" value="30">
-                <small>Customers who purchase earlier because of the promotion.</small>
-            </div>
-
-            <button id="simulate">Run simulation →</button>
-            <button id="reset" class="secondary">Reset assumptions</button>
-
-            <p id="errorMessage" role="alert"></p>
-        </section>
-
-        <section class="panel">
-            <span class="eyebrow">02 / EVALUATE</span>
-            <h2>The real impact</h2>
-            <p>Look beyond the headline sales numbers.</p>
-
-            <div class="metrics">
-
-                <div class="metric">
-                    <span>Revenue change</span>
-                    <h3 id="revenueChange">—</h3>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Campaign</th>
+                                <th>Discount</th>
+                                <th>Uplift</th>
+                                <th>Incremental units</th>
+                                <th>Adjusted impact</th>
+                                <th>Readiness</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="savedStrategies"></tbody>
+                    </table>
                 </div>
 
-                <div class="metric">
-                    <span>Profit change</span>
-                    <h3 id="profitChange">—</h3>
-                </div>
+                <div id="comparisonInsight" class="insight"></div>
 
-                <div class="metric">
-                    <span>True incremental units</span>
-                    <h3 id="incrementalUnits">—</h3>
-                </div>
-
-                <div class="metric">
-                    <span>Adjusted profit impact</span>
-                    <h3 id="adjustedProfit">—</h3>
-                </div>
-
-            </div>
-
-            <h3>Scenario comparison</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric</th>
-                        <th>Baseline</th>
-                        <th>Promotion</th>
-                    </tr>
-                </thead>
-                <tbody id="comparisonTable"></tbody>
-            </table>
-
-            <div class="insight" id="insight" aria-live="polite">
-                <span class="eyebrow">STRATEGIC VERDICT</span>
-                <h3 id="verdict">Ready to simulate?</h3>
-                <p id="recommendation">
-                    Configure your promotion and run the simulation
-                    to evaluate its impact.
-                </p>
             </div>
 
         </section>
+    </section>
 
-    </div>
+    <!-- EXPERIMENT PLANNER -->
 
-    <section class="methodology">
-        <h2>Behind the illusion</h2>
-        <p>Sales uplift is not always incremental demand.
-        Promotions can encourage customers to purchase earlier,
-        reducing future sales while compressing margins today.</p>
-        <p>This prototype uses hypothetical inputs and simplified
-        business assumptions. It is a decision-support tool,
-        not a predictive forecasting model.</p>
+    <section id="experiment" class="tab-content" hidden>
+
+        <div class="hero">
+            <h1>Validate before you scale</h1>
+            <p>Turn campaign assumptions into a measurable
+                experiment.</p>
+        </div>
+
+        <section class="panel">
+
+            <div id="emptyExperiment" class="empty-state">
+                <h3>No campaign selected</h3>
+                <p>Evaluate a campaign and select Plan experiment
+                    to generate a pilot proposal.</p>
+                <button class="secondary" data-go="builder">
+                    Open campaign builder
+                </button>
+            </div>
+
+            <div id="experimentContent" hidden>
+
+                <div class="panel-header">
+                    <div>
+                        <span class="eyebrow">EXPERIMENT PROPOSAL</span>
+                        <h2 id="experimentTitle"></h2>
+                    </div>
+                    <span class="status-badge">Draft</span>
+                </div>
+
+                <div class="experiment-grid">
+
+                    <div class="experiment-card">
+                        <h3>Hypothesis</h3>
+                        <p id="hypothesis"></p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Target audience</h3>
+                        <p id="experimentAudience"></p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Control group</h3>
+                        <p>Eligible customers receive the
+                            standard price without the offer.</p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Treatment group</h3>
+                        <p id="treatment"></p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Primary success metric</h3>
+                        <p>Incremental contribution per eligible
+                            customer, including campaign costs
+                            and post-promotion displacement.</p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Secondary metrics</h3>
+                        <p>Conversion rate, units sold, revenue,
+                            repeat purchase and offer redemption.</p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Guardrail metrics</h3>
+                        <p>Unit margin, returns, customer complaints
+                            and post-promotion demand decline.</p>
+                    </div>
+
+                    <div class="experiment-card">
+                        <h3>Experiment duration</h3>
+                        <p>Proposed: 14-day campaign followed by
+                            a 30-day observation window. Adjust
+                            to the product's purchase cycle.</p>
+                    </div>
+
+                </div>
+
+                <div class="insight">
+                    <h3>Launch decision criteria</h3>
+                    <p id="launchCriteria"></p>
+                    <p class="muted">
+                        Sample size must be determined using historical
+                        variance, minimum detectable effect and
+                        statistical power before launch.
+                    </p>
+                </div>
+
+                <div class="action-grid">
+                    <button id="copyBrief" class="secondary">
+                        Copy decision brief
+                    </button>
+                    <button id="downloadBrief">
+                        Export experiment plan
+                    </button>
+                </div>
+
+                <p id="exportMessage" role="status"></p>
+
+            </div>
+
+        </section>
+    </section>
+
+    <!-- PRODUCT CASE STUDY -->
+
+    <section id="about" class="tab-content" hidden>
+
+        <div class="hero">
+            <h1>Behind the product</h1>
+            <p>A product management case study on improving
+                retail promotion decisions.</p>
+        </div>
+
+        <section class="panel case-study">
+
+            <span class="eyebrow">PRODUCT OVERVIEW</span>
+
+            <h2>The problem</h2>
+            <p>Retail teams often evaluate promotional success
+                through revenue and sales uplift. These measures
+                can obscure margin erosion, displaced future
+                purchases and campaign execution costs.</p>
+
+            <h2>Target users</h2>
+            <p>Category managers, growth managers, retail
+                product managers and commercial planning teams.</p>
+
+            <h2>Jobs to be done</h2>
+            <p>When planning a promotion, I want to compare
+                realistic campaign outcomes before committing
+                resources, so I can select a strategy that
+                creates incremental business value.</p>
+
+            <h2>Product hypothesis</h2>
+            <p>A structured campaign planning workflow that
+                combines scenario evaluation, risk assessment
+                and experiment design could improve the quality
+                of promotional decisions.</p>
+
+            <h2>Product success metrics</h2>
+            <ul>
+                <li>Time required to evaluate a campaign.</li>
+                <li>Percentage of users completing an assessment.</li>
+                <li>Percentage comparing multiple strategies.</li>
+                <li>Percentage creating a validation experiment.</li>
+                <li>Reduction in unprofitable campaigns, once validated.</li>
+            </ul>
+
+            <h2>MVP scope</h2>
+            <p>Campaign templates, editable assumptions,
+                scenario comparison, demand sensitivity,
+                launch readiness and experiment planning.</p>
+
+            <h2>Model limitations</h2>
+            <p>This prototype uses hypothetical assumptions,
+                not actual retail transaction data. Demand uplift
+                and purchase displacement are user inputs,
+                not predictions. Campaign templates are
+                illustrative starting points.</p>
+
+            <p>The model excludes competitor reactions,
+                cross-product cannibalization, inventory
+                carrying costs and long-term customer lifetime value.</p>
+
+            <h2>Future roadmap</h2>
+            <p>Validate the workflow with retail managers,
+                integrate historical campaign data, support
+                category-level cannibalization, and introduce
+                collaborative campaign approvals.</p>
+
+        </section>
     </section>
 
 </main>
 
 <footer>
-    The Promotion Illusion · Independent Product Case Study
+    <span>The Promotion Illusion</span>
+    <span>Independent product management case study · Prototype v1.0</span>
 </footer>
 
 </body>
