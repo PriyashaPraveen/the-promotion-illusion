@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Promotion Illusion</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">THE PROMOTION ILLUSION<span>.</span></div>
+    <div class="nav-label">Retail Strategy Lab</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="eyebrow">INTERACTIVE STRATEGY SIMULATOR</span>
+        <h1>More sales.<br>But more value?</h1>
+        <p>Explore whether your next promotion creates genuine
+        incremental growth or simply sacrifices profitability.</p>
+    </section>
+
+    <div class="workspace">
+
+        <section class="panel">
+            <span class="eyebrow">01 / CONFIGURE</span>
+            <h2>Design your promotion</h2>
+            <p>Adjust your assumptions to simulate a retail promotion.</p>
+
+            <div class="field">
+                <label for="price">Original selling price ($)</label>
+                <input type="number" id="price" value="50" min="0.01" step="0.01">
+            </div>
+
+            <div class="field">
+                <label for="cost">Unit cost ($)</label>
+                <input type="number" id="cost" value="25" min="0" step="0.01">
+            </div>
+
+            <div class="field">
+                <label for="volume">Baseline sales (units)</label>
+                <input type="number" id="volume" value="1000" min="1" step="1">
+            </div>
+
+            <div class="field">
+                <label for="discount">
+                    Promotional discount
+                    <span id="discountValue">20%</span>
+                </label>
+                <input type="range" id="discount" min="0" max="60" value="20">
+            </div>
+
+            <div class="field">
+                <label for="uplift">
+                    Expected sales uplift
+                    <span id="upliftValue">40%</span>
+                </label>
+                <input type="range" id="uplift" min="0" max="200" value="40">
+            </div>
+
+            <div class="field">
+                <label for="pullForward">
+                    Share of uplift borrowed from future sales
+                    <span id="pullForwardValue">30%</span>
+                </label>
+                <input type="range" id="pullForward" min="0" max="100" value="30">
+                <small>Customers who purchase earlier because of the promotion.</small>
+            </div>
+
+            <button id="simulate">Run simulation →</button>
+            <button id="reset" class="secondary">Reset assumptions</button>
+
+            <p id="errorMessage" role="alert"></p>
+        </section>
+
+        <section class="panel">
+            <span class="eyebrow">02 / EVALUATE</span>
+            <h2>The real impact</h2>
+            <p>Look beyond the headline sales numbers.</p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Revenue change</span>
+                    <h3 id="revenueChange">—</h3>
+                </div>
+
+                <div class="metric">
+                    <span>Profit change</span>
+                    <h3 id="profitChange">—</h3>
+                </div>
+
+                <div class="metric">
+                    <span>True incremental units</span>
+                    <h3 id="incrementalUnits">—</h3>
+                </div>
+
+                <div class="metric">
+                    <span>Adjusted profit impact</span>
+                    <h3 id="adjustedProfit">—</h3>
+                </div>
+
+            </div>
+
+            <h3>Scenario comparison</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Baseline</th>
+                        <th>Promotion</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonTable"></tbody>
+            </table>
+
+            <div class="insight" id="insight" aria-live="polite">
+                <span class="eyebrow">STRATEGIC VERDICT</span>
+                <h3 id="verdict">Ready to simulate?</h3>
+                <p id="recommendation">
+                    Configure your promotion and run the simulation
+                    to evaluate its impact.
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <section class="methodology">
+        <h2>Behind the illusion</h2>
+        <p>Sales uplift is not always incremental demand.
+        Promotions can encourage customers to purchase earlier,
+        reducing future sales while compressing margins today.</p>
+        <p>This prototype uses hypothetical inputs and simplified
+        business assumptions. It is a decision-support tool,
+        not a predictive forecasting model.</p>
+    </section>
+
+</main>
+
+<footer>
+    The Promotion Illusion · Independent Product Case Study
+</footer>
+
+</body>
+</html>
